@@ -1,0 +1,16 @@
+# Orca reads this when it creates a worktree for this repository.
+scripts:
+  # Installs dependencies (which also installs the husky hooks), then gives the worktree the main
+  # checkout's local Worker secrets, which git doesn't track. The root .dev.vars needs no copy:
+  # scripts that read it find the main checkout's through Git. A failed step leaves the terminal
+  # open to show why.
+  setup: |
+    set -e
+    bun install --frozen-lockfile
+    root=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+    if [ -f "$root/apps/cloudflare/.dev.vars" ] && [ ! -e apps/cloudflare/.dev.vars ]; then
+      cp "$root/apps/cloudflare/.dev.vars" apps/cloudflare/.dev.vars
+    fi
+    exit
+# An agent that runs lint, typecheck or tests before the install finishes would fail on missing modules.
+setupAgentStartupPolicy: wait-for-setup
