@@ -16,9 +16,9 @@
     "@frockbot/core": "workspace:*"
   },
   "devDependencies": {
-    "@types/bun": "1.4.2",
-    "@types/node": "26.6.2",
-    "typescript": "^7.0.2"
+    "@types/bun": "1.5.0",
+    "@types/node": "26.6.12",
+    "typescript": "^7.1.2"
   },
   "files": [
     "*.ts",
